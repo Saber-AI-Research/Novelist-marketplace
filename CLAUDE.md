@@ -1,22 +1,16 @@
 # Novelist Marketplace - Claude Code Instructions
 
-## Project Overview
+## Current status
 
-Novelist Marketplace is the public plugin registry for the Novelist ecosystem.
+This repository preserves the retired marketplace. See [README.md](README.md).
+No active app or homepage build uses these files. Submission and publishing workflows are archived in docs/archive/workflows.
 
-**Current status**: TypeScript manifest and release validation, registry generation, GitHub Actions publishing, and draft seed metadata are implemented. Seed entries remain unpublished until their release ZIPs exist.
-
-## Mission
-
-- Accept community plugin submissions through GitHub PRs
-- Validate manifests and release ZIPs automatically
-- Build and publish `registry.json` as the source of truth for the app and website
-- Keep the submission pipeline simple, reviewable, and safe
+## Historical implementation
 
 ## Tech Stack
 
 - **Repository model**: GitHub repository with PR-based submissions
-- **Automation**: GitHub Actions
+- **Former automation**: GitHub Actions
 - **Scripts**: Node.js + TypeScript + pnpm
 - **Validation**: schema validation for manifest/registry data, ZIP structure checks
 - **Testing**: Vitest for validation/build scripts
@@ -44,10 +38,6 @@ Novelist Marketplace is the public plugin registry for the Novelist ecosystem.
 │   ├── build-registry.ts
 │   └── shared/
 └── .github/
-    ├── workflows/
-    │   ├── validate-pr.yml
-    │   ├── publish.yml
-    │   └── update-counts.yml   # daily cron for download counts
     └── PULL_REQUEST_TEMPLATE.md
 ```
 
@@ -59,7 +49,7 @@ Novelist Marketplace is the public plugin registry for the Novelist ecosystem.
 - `plugins/<id>/README.md` — plugin documentation shown to reviewers/users
 - `plugins/<id>/icon.png` — plugin icon (optional, 128x128)
 - `categories.json` — canonical marketplace categories (10 categories with CJK names)
-- `registry.json` — generated index consumed by `Novelist-app` and `Novelist-homepage`
+- `registry.json` — generated index formerly consumed by `Novelist-app` and `Novelist-homepage`
 
 Plugin binaries (`<plugin-id>-<version>.zip`) are hosted on each plugin author's GitHub Releases, not in this repository.
 
@@ -68,8 +58,8 @@ Plugin binaries (`<plugin-id>-<version>.zip`) are hosted on each plugin author's
 - `registry.json` should be generated, not edited by hand
 - Plugin IDs should be globally unique, stable, and kebab-case
 - Plugin releases (on author repos) should be immutable once published
-- CI should be the authoritative gate for format validation
-- CI fetches and validates plugin ZIPs from authors' GitHub Releases during PR validation
+- The former CI was the authoritative gate for format validation
+- Archived CI fetched and validated plugin ZIPs from authors' GitHub Releases during PR validation
 - Review should focus on safety, clarity, and installability — not only schema correctness
 
 ## Commands
@@ -82,10 +72,10 @@ pnpm test
 pnpm typecheck
 ```
 
-## Integration Points
+## Former integration points
 
-- **Consumes from authors**: plugin PR submissions
-- **Serves to Novelist-app**: `registry.json`, release ZIP download URLs
-- **Serves to Novelist-homepage**: `registry.json`, plugin metadata, docs assets
+- **Previously received from authors**: plugin PR submissions
+- **Previously served to Novelist-app**: `registry.json`, release ZIP download URLs
+- **Previously served to Novelist-homepage**: `registry.json`, plugin metadata, docs assets
 - **Durable contracts**: [Registry specification](docs/registry-spec.md) and [architecture](docs/architecture.md)
 
